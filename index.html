@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animated birthday GIF: why the loop seam is what people notice</title>
+<meta name="description" content="Birthday GIFs live in chat bubbles. What decides whether yours plays: bytes, canvas width, the loop seam, and text baked into 256 colours.">
+<style>
+body{font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#1b1b1f}
+h1{font-size:30px;line-height:1.25;letter-spacing:-.02em}
+h2{font-size:19px;margin-top:34px}
+ol,ul{padding-left:22px}li{margin:8px 0}
+footer{margin-top:44px;color:#6b6b73;font-size:14px;border-top:1px solid #e6e6ea;padding-top:16px}
+</style>
+</head>
+<body>
+<h1>Animated birthday GIF: why the loop seam is what people notice</h1>
+
+<p>A birthday wish arrives inside a chat window that decides, on its own, whether your animation plays. If the file is heavy, the recipient gets a blurred still frame and a tap-to-load prompt. The wish lands; the thing you made does not.</p>
+
+<h2>Bytes before seconds</h2>
+
+<p>A four-second loop at 30 fps is 120 frames. At 12 fps it is 48 — and nobody can tell, because the bubble autoplays for two seconds before the recipient scrolls. Cut the frame rate first, then the canvas, then the palette. Reversing that order throws away colour detail you needed and keeps frames you did not.</p>
+
+<h2>Canvas follows the display, not the source</h2>
+
+<p>A 1080-pixel-wide GIF gets downscaled by the client with whatever filter it has, which turns a crisp confetti loop into static. Exporting at roughly the width it will be seen — 480 to 600 px — keeps the edges clean and roughly halves the file.</p>
+
+<h2>The seam</h2>
+
+<p>A birthday GIF should close cleanly or not loop at all. If the first and last frames differ, the animation visibly jumps every cycle, which reads as broken rather than festive. Two cheap fixes: duplicate the first frame at the end, or design the motion so it returns to its starting pose. The second looks better because the pause is part of the rhythm.</p>
+
+<h2>Text is the trap</h2>
+
+<p>Names and dates baked into an animated GIF cannot be selected, copied, or read by a screen reader, and they inherit the format's 256-colour palette. A thin script font on a coloured background turns to mud at chat-bubble size. If the words matter, put them in the caption and let the animation carry the feeling.</p>
+
+<h2>Light and background</h2>
+
+<p>Most chat clients offer a dark theme, and a GIF with a white painted background shows as a bright rectangle on it. Removing the background to transparency instead of painting it white is the difference between a card that sits in the conversation and one that glares. GIF transparency is one bit per pixel, so keep the edges hard rather than feathered.</p>
+
+<p><a href="https://gifable.org/animated-birthday-gif">Gifable's animated birthday GIF maker</a> builds the loop at the target width, compresses toward a byte number rather than a quality slider, and keeps the first frame strong as a still — all in the browser tab, with nothing uploaded and no watermark.</p>
+
+<footer><p>Notes on GIF weight and the places it still matters.</p></footer>
+</body>
+</html>
